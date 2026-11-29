@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1877f2">
+<title>Peak — share, earn, get verified</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231877f2'/%3E%3Cpath d='M5 24l8-14 5 8 3-4 6 10z' fill='%23ffb300'/%3E%3C/svg%3E">
+<style>
+:root{--blue:#1877f2;--blue2:#0b57d0;--bg:#eceff4;--card:#fff;--ink:#1c1e21;--mut:#65676b;--line:#e4e6eb;--gold:#ffb300;--grn:#12b76a;--soft:#f0f2f5;padding-top:env(safe-area-inset-top,0px)}
+body.dark{--bg:#18191a;--card:#242526;--ink:#e4e6eb;--mut:#b0b3b8;--line:#3a3b3c;--soft:#3a3b3c;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:86px}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
+.logo{display:flex;align-items:center;gap:7px;font-weight:900;font-size:1.45rem;letter-spacing:-.03em}
+.logo i{width:30px;height:30px;border-radius:9px;background:#fff;display:grid;place-items:center}.logo svg{width:20px;height:20px;fill:var(--blue)}
+.sp{flex:1}.ib{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.1rem;position:relative}
+.hd select{background:rgba(255,255,255,.2);border:0;border-radius:999px;padding:8px 8px;font-size:.78rem;color:#fff;max-width:112px}.hd select option{color:#111}
+.card{background:var(--card);border-radius:12px;margin:10px;box-shadow:0 1px 2px rgba(0,0,0,.12);overflow:hidden}
+.pad{padding:14px}.tabs{display:flex;background:var(--card);margin:10px;border-radius:12px;padding:4px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tabs button{flex:1;padding:9px;border-radius:9px;font-weight:700;color:var(--mut)}.tabs button.on{background:var(--blue);color:#fff}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:0 0 auto}
+.row{display:flex;align-items:center;gap:10px}.nm{font-weight:700;display:flex;align-items:center;gap:4px}.sub{font-size:.76rem;color:var(--mut)}
+.compose{display:flex;gap:10px;align-items:center;padding:12px 14px}.compose .fake{flex:1;background:var(--soft);border-radius:999px;padding:10px 14px;color:var(--mut)}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}.ph .g{flex:1;min-width:0}
+.cap{padding:4px 14px 10px;line-height:1.45;white-space:pre-wrap;word-break:break-word}.ht{color:var(--blue);font-weight:600;cursor:pointer}
+.pm{width:100%;display:block;max-height:480px;object-fit:cover}.cv{position:relative;aspect-ratio:16/10;display:grid;place-items:center}
+.chip{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:.72rem;font-weight:700}
+.pl{width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.4);border:2px solid #fff;display:grid;place-items:center}.pl svg{width:26px;height:26px;fill:#fff}
+.cnt{display:flex;justify-content:space-between;padding:8px 14px;font-size:.82rem;color:var(--mut)}
+.act{display:flex;border-top:1px solid var(--line);margin:0 6px}.act button{flex:1;padding:10px 0;font-size:.8rem;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:8px}
+.act button b{font-size:1.15rem;font-weight:400}.act .on{color:var(--blue)}.act .tip{color:#b97700}.act button:active{background:var(--soft)}
+.heat{padding:6px 14px 12px}.hl{display:flex;justify-content:space-between;font-size:.74rem;color:var(--mut);margin-bottom:5px}.hl b{color:var(--blue)}
+.strip{display:flex;align-items:flex-end;gap:2px;height:46px;cursor:crosshair}.strip i{flex:1;border-radius:3px 3px 1px 1px;background:#cfd6e0}
+.strip i.pk{background:linear-gradient(to top,var(--blue),var(--gold))}.strip i.sel{outline:2px solid var(--ink)}
+.pin{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:.76rem;color:var(--mut)}.pin button{font-size:1.25rem;padding:3px 7px;border-radius:10px;background:var(--soft)}
+.sheet{margin:0 14px 12px;padding:10px;border-radius:12px;background:#fff7e0;color:#5a3d00;font-size:.82rem}body.dark .sheet{background:#3a3220;color:#ffd77a}
+.sheet .row{flex-wrap:wrap;margin-top:8px}.pill{padding:8px 14px;border-radius:999px;background:var(--gold);color:#3a2600;font-weight:800;font-size:.82rem}
+.cms{padding:4px 14px 12px}.cm{display:flex;gap:8px;margin:8px 0}.cm div.b{background:var(--soft);border-radius:14px;padding:8px 12px;font-size:.88rem}
+.in{width:100%;background:var(--soft);border:0;border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.btn{padding:10px 16px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700}.btn.o{background:var(--soft);color:var(--ink)}.btn.g{background:var(--gold);color:#3a2600}.btn.w{width:100%}
+.btn.r{background:#fde8ea;color:#c4283c}.cols{display:flex;gap:8px;flex-wrap:wrap}
+.cover{height:110px;background:linear-gradient(135deg,var(--blue),var(--gold))}.prof{padding:0 14px 14px;margin-top:-40px}.prof .av{border:4px solid var(--card)}
+.stats{display:flex;gap:18px;margin:10px 0;font-size:.85rem;color:var(--mut)}.stats b{color:var(--ink);font-size:1rem}
+h2{margin:0 0 6px;font-size:1.15rem}p.m{margin:0 0 10px;color:var(--mut);font-size:.86rem;line-height:1.4}
+.bal{background:linear-gradient(135deg,#0b57d0,#1877f2 60%,#ffb300);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}.bal .big{font-size:2rem;font-weight:900}
+.tx{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:.86rem}.pos{color:var(--grn);font-weight:700}.neg{color:#c4283c;font-weight:700}
+.ur{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}.ur .g{flex:1;min-width:0}
+.bub{max-width:78%;padding:9px 12px;border-radius:16px;margin:5px 0;font-size:.9rem}.bub.me{margin-left:auto;background:var(--blue);color:#fff}.bub.th{background:var(--soft)}
+.dot{position:absolute;top:2px;right:2px;background:#e41e3f;color:#fff;border-radius:999px;font-size:.62rem;font-weight:800;padding:1px 5px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:flex;justify-content:space-around;align-items:center;background:var(--card);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:30}
+nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.68rem;color:var(--mut);padding:4px 14px}nav button b{font-size:1.35rem;font-weight:400}nav .on{color:var(--blue);font-weight:700}
+nav .plus{background:linear-gradient(135deg,var(--blue),var(--gold));color:#fff;border-radius:14px;padding:7px 20px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:.85rem;z-index:50;max-width:90%;text-align:center}
+.tag{display:inline-block;margin:0 6px 6px 0;padding:6px 12px;border-radius:999px;background:var(--soft);font-weight:700;font-size:.82rem;color:var(--blue);cursor:pointer}
+.stage{position:relative;height:230px;display:grid;place-items:center;color:#fff;overflow:hidden}
+.livetag{position:absolute;top:10px;left:10px;background:#e41e3f;color:#fff;border-radius:6px;padding:3px 9px;font-size:.72rem;font-weight:800}
+.eye{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);color:#fff;border-radius:999px;padding:3px 10px;font-size:.78rem}
+.hostbox{text-align:center}#fly{position:absolute;inset:0;pointer-events:none}
+.fl{position:absolute;bottom:0;font-size:2rem;animation:up 2s ease-out forwards}@keyframes up{to{transform:translateY(-190px) scale(1.5);opacity:0}}
+.mb{padding:10px 14px}.mbt{display:flex;justify-content:space-between;font-weight:800;font-size:.9rem}
+.mbar{display:flex;height:14px;border-radius:9px;overflow:hidden;margin:6px 0;background:var(--soft)}.mbar i{display:block;transition:width .4s}
+.lchat{height:150px;overflow-y:auto;padding:8px 14px;font-size:.86rem;background:var(--soft)}.lchat div{margin:3px 0}
+.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}
+.gift{background:var(--soft);border-radius:12px;padding:8px 2px;font-size:.7rem;font-weight:700;display:flex;flex-direction:column;align-items:center}.gift b{font-size:1.7rem;font-weight:400}.gift span{color:#b97700}
+.ring{padding:3px;border-radius:50%;background:linear-gradient(135deg,#e41e3f,var(--gold));display:inline-block}.lt{min-width:66px;text-align:center;font-size:.72rem;cursor:pointer}
+</style></head><body>
+<div class="hd"><div class="logo"><i><svg viewBox="0 0 32 32"><path d="M4 25l9-15 5 8 3-4 7 11z"/></svg></i>peak</div><span class="sp"></span><button class="ib" data-a="go" data-t="inbox" aria-label="Messages">✉️</button><select id="me" aria-label="Switch account (demo)"></select></div>
+<div id="app"></div>
+<nav id="nav"></nav>
+<script>
+(function(){
+var KEY="peak_v3",PIN="2026",FEE=.1,EM=["🔥","💀","😍","👏"],BINS=32,TIPS=[100,500,1000,5000],RPM=300,GIFTS=[{e:"🌹",n:"Rose",p:100},{e:"🎤",n:"Mic",p:500},{e:"👑",n:"Crown",p:2000},{e:"🦁",n:"Lion",p:10000}];
+function seed(){var r=3,R=function(){r=(r*9301+49297)%233280;return r/233280};
+ function sp(c,n){var a=[];for(var i=0;i<n;i++)a.push([Math.max(0,Math.min(BINS-1,Math.round(c+(R()+R()+R()-1.5)*9))),EM[Math.floor(R()*4)]]);return a}
+ var n=Date.now();
+ return{adrev:0,lives:[{id:"l1",host:"u2",title:"Studio session: making a new beat 🎶",viewers:1840,chat:[{n:"Chidi",t:"This beat is crazy 🔥"},{n:"Bisi",t:"Greetings from Ibadan"}],gifts:{}},{id:"l2",host:"u3",title:"Comedy night: roast me 😂",viewers:1320,chat:[{n:"Emeka",t:"Hahaha 😂😂"}],gifts:{}}],match:{a:"l1",b:"l2",sa:5200,sb:4300,end:n+120000,done:0},me:"u4",dark:0,fee:0,reqs:[],saved:[],blocked:[],notifs:[],tx:[],dm:{},fol:{u4:["u1"]},
+ users:[{id:"u1",name:"Tunde Star",handle:"tundestar",role:"Celebrity",seal:1,hue:215,fc:128400,bio:"Actor · Lagos · Say hi 👋",price:2000,wallet:48200,subs:[]},
+ {id:"u2",name:"Ada Beats",handle:"adabeats",role:"Musician",seal:1,hue:265,fc:53200,bio:"Afro-fusion artist. New single out now 🎶",price:1500,wallet:21900,subs:[]},
+ {id:"u3",name:"Kemi Laughs",handle:"kemilaughs",role:"Creator",seal:0,hue:160,fc:8900,bio:"Comedy skits every week 😂",price:1000,wallet:3400,subs:[]},
+ {id:"u4",name:"You",handle:"you",role:"Fan",seal:0,hue:30,fc:0,bio:"New on Peak",price:1000,wallet:5000,subs:[]}],
+ posts:[{id:"p1",by:"u2",type:"Music",dur:48,h:265,t:n-36e5,l0:1240,r0:86,likes:[],rp:[],img:"",cap:"New single is out! The drop at the end is for you. Tell me where it hit #afrobeats #newmusic",cm:[{by:"u1",text:"This one is fire 🔥",t:n-30e5}],sp:sp(22,70)},
+ {id:"p2",by:"u3",type:"Video",dur:30,h:160,t:n-5*36e5,l0:612,r0:40,likes:[],rp:[],img:"",cap:"Rating Lagos traffic excuses. Which one did you use this week? #comedy #lagos",cm:[],sp:sp(11,46)},
+ {id:"p3",by:"u1",type:"Photo",dur:0,h:215,t:n-9*36e5,l0:5300,r0:210,likes:[],rp:[],img:"",cap:"Red carpet night. Thank you for all the love #lagos #redcarpet",cm:[],sp:[]}]}}
+var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.users)S=seed();S.posts.forEach(function(p,i){if(p.v==null)p.v=[18400,12500,64000][i]||0});S.users.forEach(function(u){if(u.ve==null)u.ve=0});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage is full, remove some photos")}}
+var V={t:"feed",f:"you"},open={},tip=null,menu=null,sel={},q="",draft="",ntype="Text",unlocked=false;
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function U(i){return S.users.filter(function(u){return u.id===i})[0]}function me(){return U(S.me)}
+function $(i){return document.getElementById(i)}
+function money(n){return"₦"+Math.round(n).toLocaleString("en-NG")}
+function ago(t){var s=(Date.now()-t)/1e3;return s<60?"now":s<3600?Math.floor(s/60)+"m":s<86400?Math.floor(s/3600)+"h":Math.floor(s/86400)+"d"}
+function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+function seal(u,z){return u.seal?'<svg viewBox="0 0 24 24" width="'+(z||16)+'" height="'+(z||16)+'" role="img" aria-label="Verified"><title>Verified</title><polygon points="'+(function(){var p=[];for(var i=0;i<40;i++){var a=i/40*6.2832,r=9.3+1.1*Math.cos(8*a);p.push((12+r*Math.cos(a)).toFixed(1)+","+(12+r*Math.sin(a)).toFixed(1))}return p.join(" ")})()+'" fill="#ffb300"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}
+function av(u,z){return'<div class="av" data-a="prof" data-u="'+u.id+'" style="width:'+z+'px;height:'+z+'px;font-size:'+z*.42+'px;background:linear-gradient(135deg,hsl('+u.hue+',75%,52%),hsl('+(u.hue+45)+',75%,38%))">'+esc(u.name.charAt(0))+'</div>'}
+function note(to,from,txt){if(to!==from)S.notifs.unshift({to:to,from:from,txt:txt,t:Date.now(),s:0})}
+function pay(to,amt,why){var f=me();if(f.wallet<amt){toast("Not enough balance. Top up in Earnings");return false}
+ var fee=amt*FEE;f.wallet-=amt;to.wallet+=amt-fee;S.fee+=fee;S.tx.unshift({u:f.id,t:Date.now(),txt:why+" → "+to.name,a:-amt},{u:to.id,t:Date.now(),txt:why+" from "+f.name,a:amt-fee});note(to.id,f.id,"sent you "+money(amt)+" ("+why+")");return true}
+function bins(p){var b=[];for(var i=0;i<BINS;i++)b.push(0);p.sp.forEach(function(s){b[s[0]]++});return b}
+function tm(p,i){var s=Math.round(i/BINS*p.dur);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function post(p){var u=U(p.by),L=p.likes.indexOf(S.me)>-1,RP=p.rp.indexOf(S.me)>-1,SV=S.saved.indexOf(p.id)>-1,own=p.by===S.me,h="";
+ h+='<div class="card"><div class="ph">'+av(u,42)+'<div class="g"><div class="nm">'+esc(u.name)+seal(u,16)+'</div><div class="sub">@'+esc(u.handle)+' · '+ago(p.t)+' · '+esc(u.role)+'</div></div><button class="ib" style="color:var(--mut);background:var(--soft)" data-a="menu" data-id="'+p.id+'">⋯</button></div>';
+ if(menu===p.id)h+='<div class="sheet" style="background:var(--soft);color:var(--ink)"><div class="row">'+(own?'<button class="btn r" data-a="del" data-id="'+p.id+'">Delete post</button>':'<button class="btn o" data-a="rep">Report</button><button class="btn r" data-a="blk" data-u="'+u.id+'">Block @'+esc(u.handle)+'</button>')+'</div></div>';
+ h+='<div class="cap">'+esc(p.cap).replace(/#(\w+)/g,'<a class="ht" data-a="tag" data-q="#$1">#$1</a>')+'</div>';
+ if(p.img)h+='<img class="pm" data-a="play" data-id="'+p.id+'" src="'+esc(p.img)+'" alt="">';
+ else if(p.type!=="Text")h+='<div class="cv" data-a="play" data-id="'+p.id+'" style="background:linear-gradient(135deg,hsl('+p.h+',75%,50%),hsl('+(p.h+50)+',75%,30%))"><span class="chip">'+p.type+(p.dur?' · 0:'+p.dur:'')+'</span>'+(p.type==="Photo"?'':'<i class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>')+'</div>';
+ if((p.type==="Video"||p.type==="Music")&&p.dur){var b=bins(p),mx=Math.max.apply(null,b)||1,pk=b.indexOf(mx),s=sel[p.id];
+  h+='<div class="heat"><div class="hl"><span>Heatline · '+p.sp.length+' sparks</span><span>'+(p.sp.length?'Crowd peak <b>'+tm(p,pk)+'</b>':'Pin the first moment')+'</span></div><div class="strip" data-strip="'+p.id+'">'+b.map(function(n,i){return'<i class="'+(i===pk&&n?"pk ":"")+(s===i?"sel":"")+'" style="height:'+(8+n/mx*38)+'px"></i>'}).join("")+'</div>'+
+  (s!=null?'<div class="pin"><span>Pin to '+tm(p,s)+':</span>'+EM.map(function(e){return'<button data-a="spark" data-id="'+p.id+'" data-e="'+e+'">'+e+'</button>'}).join("")+'</div>':'<div class="pin"><span>Tap the Heatline where it hit you</span></div>')+'</div>'}
+ h+='<div class="cnt"><span>👍 '+(p.l0+p.likes.length).toLocaleString()+' · 👁 '+(p.v||0).toLocaleString()+'</span><span>'+p.cm.length+' comments · '+(p.r0+p.rp.length)+' reposts</span></div>';
+ h+='<div class="act"><button class="'+(L?"on":"")+'" data-a="like" data-id="'+p.id+'"><b>👍</b>Like</button><button data-a="cm" data-id="'+p.id+'"><b>💬</b>Comment</button><button class="'+(RP?"on":"")+'" data-a="rp" data-id="'+p.id+'"><b>🔁</b>Repost</button><button data-a="share" data-id="'+p.id+'"><b>↗</b>Share</button>'+(own?"":'<button class="tip" data-a="tip" data-id="'+p.id+'"><b>🎁</b>Tip</button>')+'<button class="'+(SV?"on":"")+'" data-a="save" data-id="'+p.id+'"><b>'+(SV?"★":"☆")+'</b>Save</button></div>';
+ if(tip===p.id)h+='<div class="sheet">Support <b>'+esc(u.name)+'</b> with a tip. Your balance: '+money(me().wallet)+'<div class="row">'+TIPS.map(function(a){return'<button class="pill" data-a="pay" data-id="'+p.id+'" data-n="'+a+'">'+money(a)+'</button>'}).join("")+'</div></div>';
+ if(open[p.id])h+='<div class="cms">'+p.cm.map(function(c){var cu=U(c.by);return'<div class="cm">'+av(cu,30)+'<div class="b"><b>'+esc(cu.name)+'</b> '+seal(cu,13)+'<br>'+esc(c.text)+'</div></div>'}).join("")+'<div class="row"><input class="in" id="c_'+p.id+'" placeholder="Write a comment…" style="margin:0"><button class="btn" data-a="send" data-id="'+p.id+'">Send</button></div></div>';
+ return h+'</div>'}
+function ad(){return'<div class="card pad"><div class="sub">Sponsored</div><h2 style="margin-top:4px">Your brand here</h2><p class="m">Advertisers pay Peak for every 1,000 views. Peak shares part of that money with creators.</p><button class="btn" data-a="ad">Advertise on Peak</button></div>'}
+function feed(){return feed0()}function feed0(){var f=S.fol[S.me]||[],l=S.posts.filter(function(p){return S.blocked.indexOf(p.by)<0&&(V.f!=="fol"||f.indexOf(p.by)>-1||p.by===S.me)});
+ return'<div class="tabs"><button data-a="ft" data-f="you" class="'+(V.f!=="fol"?"on":"")+'">For you</button><button data-a="ft" data-f="fol" class="'+(V.f==="fol"?"on":"")+'">Following</button></div><div class="card"><div class="compose">'+av(me(),40)+'<div class="fake" data-a="go" data-t="new">What’s on your mind, '+esc(me().name)+'?</div></div><div class="act"><button data-a="go" data-t="new"><b>📷</b>Photo</button><button data-a="go" data-t="live" style="color:#e41e3f"><b>🔴</b>Go Live</button><button data-a="go" data-t="new"><b>🎵</b>Music</button></div></div>'+(l.length?l.map(function(p,i){return post(p)+(i===1?ad():"")}).join(""):'<div class="card pad"><p class="m">Nothing here yet. Follow creators in Discover.</p></div>')}
+function ulist(l){return l.map(function(u){var fo=(S.fol[S.me]||[]).indexOf(u.id)>-1;return'<div class="ur">'+av(u,44)+'<div class="g"><div class="nm">'+esc(u.name)+seal(u,15)+'</div><div class="sub">@'+esc(u.handle)+' · '+u.fc.toLocaleString()+' followers</div></div>'+(u.id===S.me?"":'<button class="btn '+(fo?"o":"")+'" data-a="fol" data-u="'+u.id+'">'+(fo?"Following":"Follow")+'</button>')+'</div>'}).join("")}
+function results(){var s=q.trim().toLowerCase();if(!s){var t={};S.posts.forEach(function(p){(p.cap.match(/#\w+/g)||[]).forEach(function(x){t[x.toLowerCase()]=(t[x.toLowerCase()]||0)+1})});
+  return'<div class="card pad"><h2>Trending</h2>'+Object.keys(t).sort(function(a,b){return t[b]-t[a]}).slice(0,8).map(function(x){return'<span class="tag" data-a="tag" data-q="'+x+'">'+x+'</span>'}).join("")+'</div><div class="card"><div class="pad"><h2>Creators to follow</h2></div>'+ulist(S.users.filter(function(u){return u.id!==S.me}))+'</div>'}
+ var us=S.users.filter(function(u){return(u.name+u.handle).toLowerCase().indexOf(s.replace("#",""))>-1&&s[0]!=="#"}),ps=S.posts.filter(function(p){return p.cap.toLowerCase().indexOf(s)>-1});
+ return(us.length?'<div class="card">'+ulist(us)+'</div>':"")+ps.map(post).join("")+(!us.length&&!ps.length?'<div class="card pad"><p class="m">No results for “'+esc(q)+'”.</p></div>':"")}
+function disc(){return'<div class="card pad"><input class="in" id="q" placeholder="Search people, posts, #hashtags" value="'+esc(q)+'" style="margin:0"></div><div id="res">'+results()+'</div>'}
+function compose(){return'<div class="card pad"><h2>Create post</h2><p class="m">Posting as <b>'+esc(me().name)+'</b>'+seal(me(),14)+'</p><textarea class="in" id="cap" rows="4" maxlength="400" placeholder="What’s on your mind? Use #hashtags"></textarea>'+(draft?'<img class="pm" style="border-radius:10px;margin-bottom:8px" src="'+draft+'" alt="">':"")+'<div class="cols" style="margin-bottom:10px">'+["Text","Photo","Video","Music"].map(function(t){return'<button class="btn '+(t===ntype?"":"o")+'" data-a="nt" data-t="'+t+'">'+t+'</button>'}).join("")+'</div><label class="btn o" style="display:block;text-align:center;margin-bottom:10px">📷 Add a photo<input id="file" type="file" accept="image/*" hidden></label><button class="btn w" data-a="pub">Publish</button><button class="btn w" style="margin-top:8px;background:#e41e3f" data-a="go" data-t="live">🔴 Go Live instead</button></div>'}
+function alerts(){var l=S.notifs.filter(function(n){return n.to===S.me});S.notifs.forEach(function(n){if(n.to===S.me)n.s=1});save();
+ return'<div class="card"><div class="pad"><h2>Notifications</h2></div>'+(l.length?l.map(function(n){var u=U(n.from);return'<div class="ur">'+av(u,40)+'<div class="g"><b>'+esc(u.name)+'</b> '+esc(n.txt)+'<div class="sub">'+ago(n.t)+'</div></div></div>'}).join(""):'<div class="pad"><p class="m">No notifications yet.</p></div>')+'</div>'}
+function prof(id){var u=U(id),own=id===S.me,fo=(S.fol[S.me]||[]).indexOf(id)>-1,ps=S.posts.filter(function(p){return p.by===id}),sub=u.subs.indexOf(S.me)>-1;
+ var h='<div class="card"><div class="cover"></div><div class="prof">'+av(u,84)+'<div class="nm" style="font-size:1.3rem;margin-top:8px">'+esc(u.name)+seal(u,20)+'</div><div class="sub">@'+esc(u.handle)+' · '+esc(u.role)+(u.seal?' · Verified':'')+'</div><p style="margin:8px 0">'+esc(u.bio)+'</p><div class="stats"><span><b>'+ps.length+'</b> posts</span><span><b>'+u.fc.toLocaleString()+'</b> followers</span><span><b>'+(S.fol[id]||[]).length+'</b> following</span></div><div class="cols">';
+ if(own)h+='<button class="btn" data-a="go" data-t="edit">Edit profile</button><button class="btn g" data-a="go" data-t="earn">💰 Earnings</button><button class="btn o" data-a="go" data-t="saved">★ Saved</button><button class="btn o" data-a="go" data-t="desk">✔ Seal Desk</button><button class="btn o" data-a="dark">'+(S.dark?"☀️ Light":"🌙 Dark")+' mode</button>';
+ else h+='<button class="btn '+(fo?"o":"")+'" data-a="fol" data-u="'+id+'">'+(fo?"Following":"Follow")+'</button><button class="btn o" data-a="chat" data-u="'+id+'">✉️ Message</button>'+(u.seal?'<button class="btn g" data-a="club" data-u="'+id+'">'+(sub?"Fan Club ✓":"Join Fan Club · "+money(u.price)+"/mo")+'</button>':"");
+ return h+'</div></div></div>'+ps.map(post).join("")}
+function earn(){var u=me(),got=S.tx.filter(function(t){return t.u===u.id&&t.a>0}).reduce(function(s,t){return s+t.a},0);
+ return'<div class="card pad"><div class="bal"><div style="opacity:.9">Wallet balance</div><div class="big">'+money(u.wallet)+'</div><div style="opacity:.9;font-size:.85rem">Earned: '+money(got)+' · Fan Club members: '+u.subs.length+'</div></div>'+monet(u)+'<div class="cols"><button class="btn" data-a="topup">+ Top up '+money(5000)+' (demo)</button><button class="btn g" data-a="cash">Withdraw</button></div><p class="m" style="margin-top:12px">Fans send you <b>tips</b> on your posts. Verified creators can also run a paid <b>Fan Club</b>. Peak keeps a 10% fee.</p>'+
+ (u.seal?'<h2>Fan Club price (per month)</h2><div class="row"><input class="in" id="pr" type="number" min="100" value="'+u.price+'" style="margin:0"><button class="btn" data-a="price">Save</button></div>':'<div class="sheet">Fan Club is for <b>verified</b> accounts. Ask the owner for the verified badge.<div class="row"><button class="btn" data-a="ask">Request verification</button></div></div>')+
+ '<h2 style="margin-top:14px">Transactions</h2>'+(S.tx.filter(function(t){return t.u===u.id}).slice(0,12).map(function(t){return'<div class="tx"><span>'+esc(t.txt)+'<div class="sub">'+ago(t.t)+'</div></span><span class="'+(t.a>0?"pos":"neg")+'">'+(t.a>0?"+":"")+money(t.a)+'</span></div>'}).join("")||'<p class="m">No transactions yet.</p>')+'</div>'}
+function desk(){if(!unlocked)return'<div class="card pad"><h2>Seal Desk</h2><p class="m">Only the owner gives the verified badge. Enter the owner PIN.</p><input class="in" id="pin" type="password" inputmode="numeric" placeholder="Owner PIN"><button class="btn w" data-a="unlock">Unlock</button></div>';
+ return'<div class="card"><div class="pad"><h2>Seal Desk</h2><p class="m">You give or take back the verified badge. Platform fees earned: <b>'+money(S.fee)+'</b></p></div>'+S.users.map(function(u){return'<div class="ur">'+av(u,40)+'<div class="g"><div class="nm">'+esc(u.name)+seal(u,15)+(S.reqs.indexOf(u.id)>-1?' <span class="pill" style="padding:1px 8px;font-size:.66rem">asked</span>':"")+'</div><div class="sub">@'+esc(u.handle)+' · '+(u.seal?"Verified":"Not verified")+'</div></div><button class="btn '+(u.seal?"r":"g")+'" data-a="grant" data-u="'+u.id+'">'+(u.seal?"Remove":"Verify")+'</button></div>'}).join("")+'<div class="pad"><button class="btn o" data-a="lock">Lock desk</button></div></div>'}
+function edit(){var u=me();return'<div class="card pad"><h2>Edit profile</h2><input class="in" id="en" value="'+esc(u.name)+'" maxlength="30" placeholder="Name"><input class="in" id="eh" value="'+esc(u.handle)+'" maxlength="20" placeholder="username"><textarea class="in" id="eb" rows="3" maxlength="120" placeholder="Bio">'+esc(u.bio)+'</textarea><button class="btn w" data-a="saveprof">Save</button></div>'}
+function dmk(a,b){return[a,b].sort().join("|")}
+function inbox(){return'<div class="card"><div class="pad"><h2>Messages</h2></div>'+S.users.filter(function(u){return u.id!==S.me}).map(function(u){var m=S.dm[dmk(S.me,u.id)]||[],l=m[m.length-1];return'<div class="ur" data-a="chat" data-u="'+u.id+'" style="cursor:pointer">'+av(u,44)+'<div class="g"><div class="nm">'+esc(u.name)+seal(u,14)+'</div><div class="sub">'+(l?esc(l.text):"Start a conversation")+'</div></div></div>'}).join("")+'</div>'}
+function chat(id){var u=U(id),m=S.dm[dmk(S.me,id)]||[];return'<div class="card pad"><div class="row" style="margin-bottom:8px">'+av(u,38)+'<div class="nm">'+esc(u.name)+seal(u,15)+'</div></div><div>'+(m.map(function(x){return'<div class="bub '+(x.f===S.me?"me":"th")+'">'+esc(x.text)+'</div>'}).join("")||'<p class="m">Say hello 👋</p>')+'</div><div class="row" style="margin-top:8px"><input class="in" id="chin" placeholder="Message…" style="margin:0"><button class="btn" data-a="sendm" data-u="'+id+'">Send</button></div></div>'}
+var pf=null,BOT=["Chidi","Bisi","Zainab","Emeka","Fola","Ngozi","Tola"],MSG=["🔥🔥🔥","Love this!","Greetings from Ibadan","Wow 😍","First time here, just followed","Drop the next one!","Naija to the world 🇳🇬"];
+function lv(id){return S.lives.filter(function(l){return l.id===id})[0]}
+function myLive(){return S.lives.filter(function(l){return l.host===S.me})[0]}
+function tot(u){return S.posts.filter(function(p){return p.by===u.id}).reduce(function(s,p){return s+(p.v||0)},0)}
+function elig(u){return u.fc>=1000&&tot(u)>=10000}
+function addViews(p,n){p.v=(p.v||0)+n;var u=U(p.by);if(elig(u)){var c=n*RPM/1000;u.wallet+=c;u.ve=(u.ve||0)+c;S.adrev=(S.adrev||0)+c}}
+function pbar(n,t){return'<div style="height:8px;background:var(--line);border-radius:9px;margin:4px 0 10px"><i style="display:block;height:8px;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--gold));width:'+Math.min(100,n/t*100)+'%"></i></div>'}
+function monet(u){var v=tot(u),ok=elig(u);return'<div class="sheet" style="background:var(--soft);color:var(--ink)"><b>'+(ok?"✅ Views monetization is ON":"Views monetization")+'</b><div class="sub">Earn '+money(RPM)+' for every 1,000 views on your posts once you qualify.</div><div style="margin-top:8px;font-size:.82rem">Followers: '+u.fc.toLocaleString()+' / 1,000</div>'+pbar(u.fc,1000)+'<div style="font-size:.82rem">Total views: '+v.toLocaleString()+' / 10,000</div>'+pbar(v,10000)+'<div>Earned from views: <b>'+money(u.ve||0)+'</b></div>'+(ok?'<div class="row"><button class="btn o" data-a="boost">▶ Demo: add 1,000 views to my latest post</button></div>':"")+'</div>'}
+function fin(){var m=S.match;if(m&&!m.done&&Date.now()>=m.end){m.done=1;var w=lv(m.sa>=m.sb?m.a:m.b);if(w){var h=U(w.host);h.wallet+=500;S.tx.unshift({u:h.id,t:Date.now(),txt:"Match win bonus",a:500})}}}
+function gcredit(L,amt,from){var h=U(L.host);h.wallet+=amt*.7;S.fee+=amt*.3;L.gifts[from]=(L.gifts[from]||0)+amt;var m=S.match;if(m&&!m.done){if(m.a===L.id)m.sa+=amt/10;else if(m.b===L.id)m.sb+=amt/10}}
+function fly(e){var f=$("fly");if(!f)return;var s=document.createElement("span");s.className="fl";s.textContent=e;s.style.left=(10+Math.random()*75)+"%";f.appendChild(s);setTimeout(function(){s.remove()},2000)}
+function rav(h,z){return'<span class="ring"><div class="av" style="width:'+z+'px;height:'+z+'px;font-size:'+z*.42+'px;background:linear-gradient(135deg,hsl('+h.hue+',75%,52%),hsl('+(h.hue+45)+',75%,38%))">'+esc(h.name.charAt(0))+'</div></span>'}
+function liveStrip(){return'<div class="card pad" style="display:flex;gap:12px;overflow-x:auto"><div class="lt" data-a="go" data-t="live"><div class="av" style="width:56px;height:56px;margin:auto;background:#e41e3f;font-size:1.4rem">🔴</div>Go Live</div>'+S.lives.map(function(L){var h=U(L.host);return'<div class="lt" data-a="room" data-id="'+L.id+'">'+rav(h,52)+'<div>'+esc(h.name.split(" ")[0])+'</div></div>'}).join("")+'</div>'}
+function matchBar(){var m=S.match;if(!m)return"";fin();var A=lv(m.a),B=lv(m.b);if(!A||!B)return"";var ha=U(A.host),hb=U(B.host),t=(m.sa+m.sb)||1,left=Math.max(0,Math.ceil((m.end-Date.now())/1000)),w=m.done?(m.sa>=m.sb?ha:hb):null;
+ return'<div class="mb"><div class="mbt"><span>'+esc(ha.name)+'</span><span style="color:var(--mut)">⚔ LIVE MATCH · '+(m.done?"ended":Math.floor(left/60)+":"+("0"+left%60).slice(-2))+'</span><span>'+esc(hb.name)+'</span></div><div class="mbar"><i style="width:'+m.sa/t*100+'%;background:var(--blue)"></i><i style="width:'+m.sb/t*100+'%;background:var(--gold)"></i></div><div class="mbt"><span style="color:var(--blue)">'+Math.round(m.sa).toLocaleString()+'</span><span style="color:#b97700">'+Math.round(m.sb).toLocaleString()+'</span></div>'+(w?'<div style="text-align:center;font-weight:800;margin-top:6px">🏆 '+esc(w.name)+' wins! (+'+money(500)+' bonus)</div><div style="text-align:center;margin-top:6px"><button class="btn o" data-a="rematch">Start a new match</button></div>':"")+'</div>'}
+function roomBody(id){var L=lv(id);if(!L)return'<div class="pad">This live has ended.</div>';var top=Object.keys(L.gifts).sort(function(a,b){return L.gifts[b]-L.gifts[a]}).slice(0,3),m=S.match,inM=m&&(m.a===id||m.b===id);
+ return(inM?matchBar():"")+'<div class="lchat" id="lchat">'+L.chat.slice(-30).map(function(c){return'<div><b>'+esc(c.n)+'</b> '+esc(c.t)+'</div>'}).join("")+'</div>'+(top.length?'<div class="cnt"><span>🏅 Top gifters: '+top.map(function(n){return esc(n)+" "+money(L.gifts[n])}).join(" · ")+'</span></div>':"")}
+function room(id){var L=lv(id);if(!L)return'<div class="card pad"><h2>This live has ended</h2><button class="btn" data-a="go" data-t="live">Back to Live</button></div>';var h=U(L.host),mine=L.host===S.me;
+ return'<div class="card"><div class="stage" style="background:linear-gradient(160deg,hsl('+h.hue+',70%,38%),#0b0b0b)"><span class="livetag">● LIVE</span><span class="eye">👁 <span id="vw">'+L.viewers.toLocaleString()+'</span></span><div class="hostbox">'+av(h,72)+'<div class="nm" style="justify-content:center;color:#fff;margin-top:6px">'+esc(h.name)+seal(h,16)+'</div><div style="opacity:.85;font-size:.85rem">'+esc(L.title)+'</div></div><div id="fly"></div></div><div id="lb">'+roomBody(id)+'</div>'+
+ (mine?'<div class="pad"><div class="cols"><button class="btn g" data-a="startmatch">⚔ Start a Match</button><button class="btn r" data-a="endlive">End live</button></div></div>':'<div class="gifts">'+GIFTS.map(function(g,i){return'<button class="gift" data-a="gift" data-id="'+id+'" data-g="'+i+'"><b>'+g.e+'</b>'+g.n+'<span>'+money(g.p)+'</span></button>'}).join("")+'</div><div class="sub" style="padding:0 14px 8px">Your balance: '+money(me().wallet)+' · the creator keeps 70%</div>')+
+ '<div class="row" style="padding:0 14px 14px"><input class="in" id="lin" placeholder="Say something…" style="margin:0"><button class="btn" data-a="lsend" data-id="'+id+'">Send</button></div></div>'}
+function livePage(){var my=myLive(),m=S.match;
+ return'<div class="card pad"><h2>🔴 Live</h2>'+(my?'<p class="m">You are live now.</p><button class="btn w" data-a="room" data-id="'+my.id+'">Open my live</button>':'<p class="m">Go live and earn gifts from your fans. Viewers send gifts and you keep 70%.</p><input class="in" id="lt" placeholder="Live title" maxlength="60"><button class="btn w" data-a="golive">Go Live</button>')+'</div>'+
+ (m?'<div class="card">'+matchBar()+'</div>':"")+'<div class="card"><div class="pad"><h2>Live now</h2></div>'+S.lives.map(function(L){var h=U(L.host);return'<div class="ur" data-a="room" data-id="'+L.id+'" style="cursor:pointer">'+rav(h,44)+'<div class="g"><div class="nm">'+esc(h.name)+seal(h,14)+'</div><div class="sub">'+esc(L.title)+' · 👁 '+L.viewers.toLocaleString()+'</div></div><span class="pill" style="background:#e41e3f;color:#fff">LIVE</span></div>'}).join("")+'</div>'}
+function tick(){if(V.t!=="room"&&V.t!=="live")return;fin();var L=S.lives[Math.floor(Math.random()*S.lives.length)];if(!L)return;var b=BOT[Math.floor(Math.random()*BOT.length)];L.viewers=Math.max(1,L.viewers+Math.floor(Math.random()*9)-3);
+ if(Math.random()<.5){var g=GIFTS[Math.random()<.6?0:Math.random()<.7?1:2];gcredit(L,g.p,b);L.chat.push({n:b,t:"sent "+g.e+" "+g.n});if(V.t==="room"&&V.id===L.id)fly(g.e)}else L.chat.push({n:b,t:MSG[Math.floor(Math.random()*MSG.length)]});
+ if(L.chat.length>60)L.chat.shift();save();
+ if(V.t==="room"&&lv(V.id)){var lb=$("lb");if(lb){lb.innerHTML=roomBody(V.id);var c=$("lchat");if(c)c.scrollTop=c.scrollHeight;var v=$("vw");if(v)v.textContent=lv(V.id).viewers.toLocaleString()}}else if(V.t==="live")render()}
+function nav(){var un=S.notifs.filter(function(n){return n.to===S.me&&!n.s}).length;
+ $("nav").innerHTML=[["feed","🏠","Home"],["disc","🔍","Discover"],["new","+ Post",""],["alerts","🔔","Alerts"],["me","👤","Me"]].map(function(b){return b[0]==="new"?'<button class="plus" data-a="go" data-t="new">+ Post</button>':'<button class="'+(V.t===b[0]?"on":"")+'" data-a="go" data-t="'+b[0]+'"><b>'+b[1]+'</b>'+b[2]+(b[0]==="alerts"&&un?'<span class="dot">'+un+'</span>':"")+'</button>'}).join("")}
+function render(){document.body.classList.toggle("dark",!!S.dark);
+ $("me").innerHTML=S.users.map(function(u){return'<option value="'+u.id+'"'+(u.id===S.me?" selected":"")+'>'+esc(u.name)+'</option>'}).join("");
+ var t=V.t,h="";
+ if(t==="feed")h=feed();else if(t==="disc")h=disc();else if(t==="new")h=compose();else if(t==="alerts")h=alerts();else if(t==="me")h=prof(S.me);else if(t==="prof")h=prof(V.id);
+ else if(t==="earn")h=earn();else if(t==="desk")h=desk();else if(t==="edit")h=edit();else if(t==="inbox")h=inbox();else if(t==="chat")h=chat(V.id);
+ else if(t==="live")h=livePage();else if(t==="room")h=room(V.id);else if(t==="saved")h='<div class="card pad"><h2>Saved posts</h2></div>'+(S.posts.filter(function(p){return S.saved.indexOf(p.id)>-1}).map(post).join("")||'<div class="card pad"><p class="m">Tap ☆ Save on any post.</p></div>');
+ $("app").innerHTML=h;nav();if(pf){fly(pf);pf=null}if(V.t==="room"){var c0=$("lchat");if(c0)c0.scrollTop=c0.scrollHeight}}
+function P(id){return S.posts.filter(function(p){return p.id===id})[0]}
+function toggle(a,v){var i=a.indexOf(v);i>-1?a.splice(i,1):a.push(v);return i<0}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");
+ var st=e.target.closest(".strip i");if(st){var sp=st.parentNode.dataset.strip;sel[sp]=[].indexOf.call(st.parentNode.children,st);render();return}
+ if(!t)return;var a=t.dataset.a,id=t.dataset.id,d=t.dataset,p=id&&P(id);
+ if(a==="go"){V={t:d.t,f:V.f};window.scrollTo(0,0);if(d.t==="new"){draft="";ntype="Text"}}
+ else if(a==="prof"){V={t:d.u===S.me?"me":"prof",id:d.u};window.scrollTo(0,0)}
+ else if(a==="ft")V.f=d.f;
+ else if(a==="like"){if(toggle(p.likes,S.me))note(p.by,S.me,"liked your post");save()}
+ else if(a==="ad")toast("Advertiser dashboard coming soon")
+ else if(a==="play"){addViews(p,1);save()}
+ else if(a==="boost"){var bp=S.posts.filter(function(x){return x.by===S.me})[0];if(!bp){toast("Post something first");return}addViews(bp,1000);save();toast("+1,000 views, you earned "+money(RPM))}
+ else if(a==="room"){V={t:"room",id:d.id};window.scrollTo(0,0)}
+ else if(a==="golive"){var tt=$("lt").value.trim()||"Live with "+me().name,nl={id:"l"+Date.now(),host:S.me,title:tt,viewers:12,chat:[],gifts:{}};S.lives.unshift(nl);save();V={t:"room",id:nl.id}}
+ else if(a==="endlive"){var ml=myLive();S.lives=S.lives.filter(function(x){return x!==ml});if(S.match&&(S.match.a===ml.id||S.match.b===ml.id))S.match=null;save();V={t:"live"}}
+ else if(a==="startmatch"){var mi=myLive(),ot=S.lives.filter(function(x){return x.host!==S.me})[0];if(!ot){toast("No other creator is live right now");return}S.match={a:mi.id,b:ot.id,sa:0,sb:0,end:Date.now()+90000,done:0};save();toast("Match vs "+U(ot.host).name+" started! 90 seconds")}
+ else if(a==="rematch"){var mm=S.match;if(mm){mm.sa=0;mm.sb=0;mm.done=0;mm.end=Date.now()+90000;save()}}
+ else if(a==="gift"){var G=GIFTS[+d.g],GL=lv(id),gf=me();if(GL.host===S.me){toast("You can't gift yourself");return}if(gf.wallet<G.p){toast("Not enough balance. Top up in Earnings");return}
+  gf.wallet-=G.p;S.tx.unshift({u:gf.id,t:Date.now(),txt:"Live gift "+G.e+" → "+U(GL.host).name,a:-G.p},{u:GL.host,t:Date.now(),txt:"Live gift "+G.e+" from "+gf.name,a:G.p*.7});gcredit(GL,G.p,gf.name);GL.chat.push({n:gf.name,t:"sent "+G.e+" "+G.n});note(GL.host,gf.id,"sent you a "+G.n+" "+G.e+" on live");pf=G.e;save()}
+ else if(a==="lsend"){var li=$("lin"),LL=lv(id);if(li&&li.value.trim()&&LL){LL.chat.push({n:me().name,t:li.value.trim().slice(0,120)});save()}}
+ else if(a==="cm")open[id]=!open[id];
+ else if(a==="rp"){if(toggle(p.rp,S.me)){note(p.by,S.me,"reposted your post");toast("Reposted")}save()}
+ else if(a==="save"){toggle(S.saved,id);save()}
+ else if(a==="share"){var url=location.href.split("#")[0];if(navigator.share)navigator.share({title:"Peak",text:p.cap,url:url}).catch(function(){});else{try{navigator.clipboard.writeText(url)}catch(x){}toast("Link copied")}return}
+ else if(a==="tip")tip=tip===id?null:id;
+ else if(a==="pay"){if(pay(U(p.by),+d.n,"Tip")){tip=null;toast("Sent "+money(+d.n)+" 🎁");save()}}
+ else if(a==="send"){var inp=$("c_"+id);if(inp&&inp.value.trim()){p.cm.push({by:S.me,text:inp.value.trim().slice(0,200),t:Date.now()});note(p.by,S.me,"commented on your post");save()}}
+ else if(a==="menu")menu=menu===id?null:id;
+ else if(a==="del"){S.posts=S.posts.filter(function(x){return x.id!==id});menu=null;save()}
+ else if(a==="rep"){menu=null;toast("Reported. Thank you")}
+ else if(a==="blk"){S.blocked.push(d.u);menu=null;save();toast("Blocked")}
+ else if(a==="spark"){p.sp.push([sel[id],d.e]);toast("Pinned "+d.e+" at "+tm(p,sel[id]));delete sel[id];note(p.by,S.me,"pinned "+d.e+" on your post");save()}
+ else if(a==="tag"){q=d.q;V={t:"disc"};window.scrollTo(0,0)}
+ else if(a==="fol"){var f=S.fol[S.me]=S.fol[S.me]||[],u=U(d.u);if(toggle(f,d.u)){u.fc++;note(u.id,S.me,"started following you")}else u.fc--;save()}
+ else if(a==="club"){var cu=U(d.u);if(cu.subs.indexOf(S.me)>-1)toast("You are already a member");else if(pay(cu,cu.price,"Fan Club")){cu.subs.push(S.me);toast("Welcome to the Fan Club!");save()}}
+ else if(a==="chat"){V={t:"chat",id:d.u};window.scrollTo(0,0)}
+ else if(a==="sendm"){var m=$("chin");if(m&&m.value.trim()){var k=dmk(S.me,d.u);(S.dm[k]=S.dm[k]||[]).push({f:S.me,text:m.value.trim().slice(0,300),t:Date.now()});note(d.u,S.me,"sent you a message");save()}}
+ else if(a==="nt"){var c=$("cap").value;ntype=d.t;render();$("cap").value=c;return}
+ else if(a==="pub"){var cp=$("cap").value.trim();if(!cp&&!draft){toast("Write something or add a photo");return}
+  S.posts.unshift({id:"p"+Date.now(),by:S.me,type:draft&&ntype==="Text"?"Photo":ntype,dur:ntype==="Video"||ntype==="Music"?40:0,h:Math.floor(Math.random()*360),t:Date.now(),l0:0,r0:0,likes:[],rp:[],v:0,img:draft,cap:cp,cm:[],sp:[]});draft="";save();V={t:"feed",f:"you"};toast("Posted")}
+ else if(a==="topup"){me().wallet+=5000;S.tx.unshift({u:S.me,t:Date.now(),txt:"Top up (demo)",a:5000});save();toast("Added "+money(5000))}
+ else if(a==="cash"){var w=me();if(w.wallet<1000){toast("Minimum withdrawal is "+money(1000));return}S.tx.unshift({u:S.me,t:Date.now(),txt:"Payout request (demo)",a:-w.wallet});toast("Payout of "+money(w.wallet)+" requested");w.wallet=0;save()}
+ else if(a==="price"){var n=+$("pr").value;if(n>=100){me().price=n;save();toast("Fan Club price saved")}}
+ else if(a==="ask"){if(S.reqs.indexOf(S.me)<0)S.reqs.push(S.me);save();toast("Request sent to the owner")}
+ else if(a==="unlock"){if($("pin").value===PIN)unlocked=true;else{toast("Wrong PIN");return}}
+ else if(a==="lock")unlocked=false;
+ else if(a==="grant"){var g=U(d.u);g.seal=g.seal?0:1;S.reqs=S.reqs.filter(function(x){return x!==g.id});if(g.seal)note(g.id,S.me,"gave you the verified badge ✔");save();toast(g.seal?g.name+" is now verified":"Badge removed")}
+ else if(a==="saveprof"){var h2=$("eh").value.toLowerCase().replace(/[^a-z0-9_]/g,""),nn=$("en").value.trim();
+  if(!h2||!nn){toast("Name and username are required");return}if(S.users.some(function(x){return x.handle===h2&&x.id!==S.me})){toast("That username is taken");return}
+  me().name=nn;me().handle=h2;me().bio=$("eb").value.trim();save();V={t:"me"};toast("Profile saved")}
+ else if(a==="dark"){S.dark=S.dark?0:1;save()}
+ render()});
+document.addEventListener("input",function(e){if(e.target.id==="q"){q=e.target.value;$("res").innerHTML=results()}});
+document.addEventListener("change",function(e){if(e.target.id!=="file"||!e.target.files[0])return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);draft=c.toDataURL("image/jpeg",.7);if(ntype==="Text")ntype="Photo";var cp=$("cap").value;render();$("cap").value=cp};im.src=r.result};r.readAsDataURL(e.target.files[0])});
+$("me").addEventListener("change",function(e){S.me=e.target.value;save();V={t:"feed",f:"you"};render()});
+setInterval(tick,2500);render()})();
+</script></body></html>
